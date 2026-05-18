@@ -1,0 +1,5 @@
+digraph "parse_const" {
+  rankdir=TB;
+  node [shape=box, fontname="Consolas"];
+  b0 [label="entry:\n%1 = tail call double @strtod(ptr noundef nonnull captures(none) @\"??_C@_07GEEMHEDB@1?423e?94?$AA@\", ptr noundef null)\nret double %1"];
+}

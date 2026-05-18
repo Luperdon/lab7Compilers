@@ -1,0 +1,10 @@
+digraph "main" {
+  rankdir=TB;
+  node [shape=box, fontname="Consolas"];
+  b0 [label="entry:\n%3 = icmp sgt i32 %0, 1\nbr i1 %3, label %4, label %7"];
+  b1 [label="4:\n%5 = getelementptr inbounds nuw i8, ptr %1, i64 8\n%6 = load ptr, ptr %5, align 8\nbr label %7"];
+  b2 [label="7:\n%8 = phi ptr [ %6, %4 ], [ @\"??_C@_07EAAKAGMG@3?414e?$CL2?$AA@\", %2 ]\n%9 = tail call double @strtod(ptr noundef readonly captures(none) %8, ptr noundef null)\n%10 = tail call double @strtod(ptr noundef nonnull captures(none) @\"??_C@_07GEEMHEDB@1?423e?94?$AA@\", ptr noundef null)\n%11 = tail call double @atof(ptr noundef nonnull @\"??_C@_05EPMANPH@2?45e3?$AA@\")\n%12 = tail call i32 (ptr, ...) @printf(ptr noundef nonnull dereferenceable(1) @\"??_C@_0N@IFKCGBJK@?$CFg?5?$CFg?5?$CFg?5?$CFg?6?$AA@\", double noundef %9, double noundef %10, double noundef %11, double noundef 1.230000e-04)\nret i32 0"];
+  b0 -> b1;
+  b0 -> b2;
+  b1 -> b2;
+}

@@ -1,0 +1,22 @@
+|-FunctionDecl ... line:9:8 parse_runtime 'double (const char *)'
+| `-CompoundStmt ...
+|   `-ReturnStmt ...
+|     `-CallExpr ... 'double'
+|       |-ImplicitCastExpr ... 'const char *'
+|       | `-DeclRefExpr ... 's'
+|       |-ImplicitCastExpr ... 'char **'
+|       | `-CStyleCastExpr ... 'char *' <Null>
+|       `-DeclRefExpr ... 'strtod' 'double (const char *, char **)'
+
+|-FunctionDecl ... line:15:8 parse_const 'double (void)'
+| `-ReturnStmt ...
+|   `-CallExpr ... 'double'
+|     |-StringLiteral ... "1.23e-4"
+|     `-DeclRefExpr ... 'strtod'
+
+|-FunctionDecl ... line:27:8 literal_scientific 'double (void)'
+| `-ReturnStmt ...
+|   `-FloatingLiteral ... 'double' 1.230000e-04
+
+`-FunctionDecl ... line:32:5 main 'int (int, char **)'
+  `-CallExpr ... parse_runtime / parse_const / parse_atof / literal_scientific

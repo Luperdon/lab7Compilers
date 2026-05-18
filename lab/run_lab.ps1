@@ -58,4 +58,9 @@ if (Test-Path $optExe) {
     Write-Host "Install full LLVM distribution (opt tool)."
 }
 
+$imgScript = Join-Path $Root "make_readme_images.py"
+if ((Test-Path $imgScript) -and $pyCmd) {
+    & $pyCmd[0] $pyCmd[1] $imgScript
+}
+
 Write-Host "`nDone. Output: $Out" -ForegroundColor Green
